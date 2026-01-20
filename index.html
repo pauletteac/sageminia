@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMSc Interactive Case: Critical Care Coagulopathy</title>
+    <style>
+        :root {
+            --primary-color: #C8102E; /* DMSc Red approx */
+            --secondary-color: #6d6e71; /* Grey */
+            --accent-color: #005f86; /* Blue for interactions */
+            --bg-color: #f9f9f9;
+            --text-color: #333333;
+            --sidebar-bg: #eef2f5;
+            --success-color: #2e7d32;
+            --warning-color: #ed6c02;
+            --error-color: #d32f2f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Header */
+        header {
+            grid-column: 1 / -1;
+            padding: 20px 40px;
+            border-bottom: 4px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container img {
+            max-height: 60px;
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .header-title h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        /* Main Content Area */
+        main {
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Sidebar */
+        aside {
+            background-color: var(--sidebar-bg);
+            padding: 20px;
+            border-left: 1px solid #ddd;
+        }
+
+        .sidebar-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-title {
+            font-weight: bold;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Interactive Elements */
+        .step-content {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h3 { color: var(--accent-color); font-size: 1.6rem; }
+
+        .scenario-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            border-left: 4px solid #ddd;
+            padding-left: 20px;
+        }
+
+        .objectives-list {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .choices-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button.choice-btn {
+            background-color: white;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        button.choice-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Select All Styling */
+        .multi-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .multi-option {
+            background: white;
+            border: 2px solid #ccc;
+            padding: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .multi-option.selected {
+            border-color: var(--primary-color);
+            background-color: #fff0f0;
+        }
+        
+        .multi-option.selected::after {
+            content: '✔';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .confirm-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .confirm-btn:hover {
+            background-color: #a00c24;
+        }
+
+        /* Lab Results Table */
+        .lab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        .lab-table th, .lab-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .
